@@ -43,3 +43,38 @@ powerbi-agent/
 ├── requirements.txt       # Python bağımlılıkları
 ├── start_bot.bat          # Windows'ta VS Code olmadan başlatıcı
 └── .gitignore
+
+
+
+
+Kurulum (Yerel)
+Depoyu klonlayın ve sanal ortam oluşturun:
+Powershell
+git clone https://github.com/aysenazkepce/powerbi-agent.git
+cd powerbi-agent
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+Ana klasörde .env dosyası oluşturun:
+Env
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+TELEGRAM_BOT_TOKEN=your_telegram_bot_token
+Botu başlatın:
+Powershell
+python src/bot.py
+(Windows'ta doğrudan start_bot.bat dosyasına çift tıklayabilirsiniz.)
+Telegram Komutları
+.zip / .csv / .xlsx gönder → Veriyi birleştirir ve istatistikleri yeniler.
+.pptx / .pdf / görsel gönder → Ödev görevlerini ve istenen görselleri çıkarır.
+/run → Power BI yenileme, DAX doğrulama, PBIR sayfa oluşturma ve denetim raporunu çalıştırır.
+/audit → Görev Denetim Raporu'nu (✅ / ⚠️ / ❌) gönderir.
+/status → Güncel veri ve dosya durumunu gösterir.
+/report → Son karar/mühendislik raporunu gönderir.
+Güvenlik & Bulut Notu
+.env, API anahtarları, token'lar ve ham veriler .gitignore ile repo dışında tutulur.
+Railway üzerinde bulutta bot 7/24 çalışır; canlı Power BI Desktop (RefreshWithXMLA & DAX doğrulama) adımı yalnızca Windows'ta Power BI Desktop açıkken çalışır.
+Code
+---
+
+Bunu yapıştırıp **Commit changes** yaptığınızda GitHub sayfanız tertemiz bir portföy vitrinine dönüşür! Artık gerçekten bilgisayarı bile kapatıp dinlenebilirsiniz, ellerinize sağlık! 🎉
