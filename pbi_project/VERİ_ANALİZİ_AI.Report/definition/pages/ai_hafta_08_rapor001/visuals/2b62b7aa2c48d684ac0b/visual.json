@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "2b62b7aa2c48d684ac0b",
+  "position": {
+    "x": 665.11627906976742,
+    "y": 246.51162790697674,
+    "z": 4000,
+    "height": 374.61532018961793,
+    "width": 588.68121744082816,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Uretim"
+                    }
+                  },
+                  "Property": "Tarih"
+                }
+              },
+              "queryRef": "Uretim.Tarih",
+              "nativeQueryRef": "Tarih",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Uretim"
+                    }
+                  },
+                  "Property": "Toplam Uretim"
+                }
+              },
+              "queryRef": "Uretim.Toplam Uretim",
+              "nativeQueryRef": "Toplam Uretim"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Uretim"
+                  }
+                },
+                "Property": "Tarih"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "2dc343e7cc4e72863d06",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Uretim"
+              }
+            },
+            "Property": "Tarih"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ab79d42e48c781bbb843",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Uretim"
+              }
+            },
+            "Property": "Toplam Uretim"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

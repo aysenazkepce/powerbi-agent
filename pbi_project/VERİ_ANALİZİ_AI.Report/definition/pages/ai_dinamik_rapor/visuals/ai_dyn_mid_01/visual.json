@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ai_dyn_mid_01",
+  "position": {
+    "x": 40.0,
+    "y": 245,
+    "z": 1060,
+    "height": 370,
+    "width": 597.33,
+    "tabOrder": 1060
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Uretim"
+                    }
+                  },
+                  "Property": "Tarih"
+                }
+              },
+              "queryRef": "Uretim.Tarih",
+              "nativeQueryRef": "Tarih",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Uretim"
+                    }
+                  },
+                  "Property": "Hedef Orani"
+                }
+              },
+              "queryRef": "Uretim.Hedef Orani",
+              "nativeQueryRef": "Hedef Orani"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Uretim"
+                  }
+                },
+                "Property": "Tarih"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "2dc343e7cc4e72863d06",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Uretim"
+              }
+            },
+            "Property": "Tarih"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ab79d42e48c781bbb843",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Uretim"
+              }
+            },
+            "Property": "Hedef Orani"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

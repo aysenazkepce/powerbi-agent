@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "VERİ_ANALİZİ_AI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8f92bbf2-682f-469f-83bd-06b4ba76f2f4"
+  }
+}

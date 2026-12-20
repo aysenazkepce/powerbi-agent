@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ai_col_vardiya_hata",
+  "position": {
+    "x": 1285,
+    "y": 245,
+    "z": 1090,
+    "height": 370,
+    "width": 595,
+    "tabOrder": 1090
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Uretim"
+                    }
+                  },
+                  "Property": "Vardiya"
+                }
+              },
+              "queryRef": "Uretim.Vardiya",
+              "nativeQueryRef": "Vardiya",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Uretim"
+                    }
+                  },
+                  "Property": "Hata Oranı"
+                }
+              },
+              "queryRef": "Uretim.Hata Oranı",
+              "nativeQueryRef": "Hata Oranı"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Uretim"
+                  }
+                },
+                "Property": "Hata Oranı"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "67740e05b79fed2d4e8c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Uretim"
+              }
+            },
+            "Property": "Vardiya"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b1fc17f589f2afb0fbe9",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Uretim"
+              }
+            },
+            "Property": "Hata Oranı"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

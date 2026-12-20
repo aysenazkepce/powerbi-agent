@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9707a334c60c164663da",
+  "position": {
+    "x": 45.833333333333336,
+    "y": 245.83333333333334,
+    "z": 3000,
+    "height": 374.61532018961793,
+    "width": 588.68121744082816,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Makine"
+                    }
+                  },
+                  "Property": "MakineAdi"
+                }
+              },
+              "queryRef": "Makine.MakineAdi",
+              "nativeQueryRef": "MakineAdi",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Uretim"
+                    }
+                  },
+                  "Property": "Durus Saat"
+                }
+              },
+              "queryRef": "Uretim.Durus Saat",
+              "nativeQueryRef": "Durus Saat"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Uretim"
+                  }
+                },
+                "Property": "Durus Saat"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "plotArea": [
+        {
+          "properties": {
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "null"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e1c198c7c135b630da00",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Makine"
+              }
+            },
+            "Property": "MakineAdi"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "9c921b3d65f29e24da12",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Uretim"
+              }
+            },
+            "Property": "Durus Saat"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

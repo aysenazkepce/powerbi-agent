@@ -1,0 +1,139 @@
+table Yeni_Gunler
+	lineageTag: 7c0d9245-4620-4c51-8e24-0fd2e565ebb5
+
+	column 'Source.Name'
+		dataType: string
+		lineageTag: 54d86fda-1c57-4792-a42f-a39abbc87863
+		summarizeBy: none
+		sourceColumn: Source.Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column KayitID
+		dataType: string
+		lineageTag: e44bc3ba-227a-4e1d-b8d9-b174e6351fae
+		summarizeBy: none
+		sourceColumn: KayitID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tarih
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4d546813-91c8-4f05-b1fe-4ae802c1cfe0
+		summarizeBy: none
+		sourceColumn: Tarih
+
+		variation Variation
+			isDefault
+			relationship: 2c41d508-7800-4356-9730-8fdae0e02a85
+			defaultHierarchy: LocalDateTable_a54181c2-81cd-4028-97ae-34b57e0c635b.'Tarih Hiyerarşisi'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MakineID
+		dataType: string
+		lineageTag: bacddf92-1114-4528-a9c4-1131342a30e0
+		summarizeBy: none
+		sourceColumn: MakineID
+
+		annotation SummarizationSetBy = Automatic
+
+	column UrunID
+		dataType: string
+		lineageTag: a472c407-8ba7-4957-b38e-53a87bc3e342
+		summarizeBy: none
+		sourceColumn: UrunID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vardiya
+		dataType: int64
+		formatString: 0
+		lineageTag: 271160f3-8310-4de2-bea4-f1b68594d7c9
+		summarizeBy: sum
+		sourceColumn: Vardiya
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlanDakika
+		dataType: int64
+		formatString: 0
+		lineageTag: f61095c4-3f67-4b7c-93e6-383e60305b9b
+		summarizeBy: sum
+		sourceColumn: PlanDakika
+
+		annotation SummarizationSetBy = Automatic
+
+	column DurusDakika
+		dataType: int64
+		formatString: 0
+		lineageTag: 14c7bd94-8d51-4386-99c0-cbd018af2ab2
+		summarizeBy: sum
+		sourceColumn: DurusDakika
+
+		annotation SummarizationSetBy = Automatic
+
+	column HedefAdet
+		dataType: int64
+		formatString: 0
+		lineageTag: 48e0a48b-84dc-42d9-a06b-985e2d1fa900
+		summarizeBy: sum
+		sourceColumn: HedefAdet
+
+		annotation SummarizationSetBy = Automatic
+
+	column UretimAdet
+		dataType: int64
+		formatString: 0
+		lineageTag: 098fe261-75a8-406c-960e-7741db5b818a
+		summarizeBy: sum
+		sourceColumn: UretimAdet
+
+		annotation SummarizationSetBy = Automatic
+
+	column HataliAdet
+		dataType: int64
+		formatString: 0
+		lineageTag: 11030d3c-7c5f-4941-b682-d76d35fd16db
+		summarizeBy: sum
+		sourceColumn: HataliAdet
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnerjiKWh
+		dataType: int64
+		formatString: 0
+		lineageTag: 6bbf0d2f-3809-4bbf-bc8c-dd528ab7ddea
+		summarizeBy: sum
+		sourceColumn: EnerjiKWh
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaliyetTL
+		dataType: int64
+		formatString: 0
+		lineageTag: 7844f6bc-ecb9-4d15-9f32-a98730343b65
+		summarizeBy: sum
+		sourceColumn: MaliyetTL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Yeni_Gunler = m
+		mode: import
+		source =
+				let
+				    Kaynak = Folder.Files("C:\Users\Lenovo\OneDrive - ogr.mehmetakif.edu.tr\Masaüstü\veri analizi\PowerBI_Ders4_Veri_Paketi\Yeni_Gunler"),
+				    #"Filtrelenmiş Gizli Dosyalar1" = Table.SelectRows(Kaynak, each [Attributes]?[Hidden]? <> true),
+				    #"Özel İşlev Çağır1" = Table.AddColumn(#"Filtrelenmiş Gizli Dosyalar1", "Dosya Dönüştür", each #"Dosya Dönüştür"([Content])),
+				    #"Yeniden Adlandırılan Sütunlar1" = Table.RenameColumns(#"Özel İşlev Çağır1", {"Name", "Source.Name"}),
+				    #"Kaldırılan Diğer Sütunlar1" = Table.SelectColumns(#"Yeniden Adlandırılan Sütunlar1", {"Source.Name", "Dosya Dönüştür"}),
+				    #"Genişletilen Tablo Sütunu1" = Table.ExpandTableColumn(#"Kaldırılan Diğer Sütunlar1", "Dosya Dönüştür", Table.ColumnNames(#"Dosya Dönüştür"(#"Örnek Dosya"))),
+				    #"Değiştirilen Tür" = Table.TransformColumnTypes(#"Genişletilen Tablo Sütunu1",{{"Source.Name", type text}, {"KayitID", type text}, {"Tarih", type date}, {"MakineID", type text}, {"UrunID", type text}, {"Vardiya", Int64.Type}, {"PlanDakika", Int64.Type}, {"DurusDakika", Int64.Type}, {"HedefAdet", Int64.Type}, {"UretimAdet", Int64.Type}, {"HataliAdet", Int64.Type}, {"EnerjiKWh", Int64.Type}, {"MaliyetTL", Int64.Type}})
+				in
+				    #"Değiştirilen Tür"
+
+	annotation PBI_ResultType = Table
+

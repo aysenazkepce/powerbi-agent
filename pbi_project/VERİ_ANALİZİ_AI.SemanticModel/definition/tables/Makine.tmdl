@@ -1,0 +1,51 @@
+table Makine
+	lineageTag: 42829bdb-d062-4dbc-8506-544ca092afbb
+
+	column MakineID
+		dataType: string
+		lineageTag: 53a80eac-6066-4e48-8e19-c562af383d64
+		summarizeBy: none
+		sourceColumn: MakineID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hat
+		dataType: string
+		lineageTag: f7d27b39-6720-426e-bed5-ca2be3afb397
+		summarizeBy: none
+		sourceColumn: Hat
+
+		annotation SummarizationSetBy = Automatic
+
+	column MakineAdi
+		dataType: string
+		lineageTag: db9d0dfa-d612-4ff2-a167-1a53bdf2ed9f
+		summarizeBy: none
+		sourceColumn: MakineAdi
+
+		annotation SummarizationSetBy = Automatic
+
+	column SaatlikKapasite
+		dataType: int64
+		formatString: 0
+		lineageTag: c4b6cde4-2284-4929-9166-eff5d6228478
+		summarizeBy: sum
+		sourceColumn: SaatlikKapasite
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Makine = m
+		mode: import
+		source =
+				let
+				    Kaynak = Excel.Workbook(File.Contents("C:\Users\Lenovo\OneDrive - ogr.mehmetakif.edu.tr\Masaüstü\Fabrika_Analiz.xlsx"), null, true),
+				    Makine_Sheet = Kaynak{[Item="Makine",Kind="Sheet"]}[Data],
+				    #"Tanıtılan Üst Bilgiler" = Table.PromoteHeaders(Makine_Sheet, [PromoteAllScalars=true]),
+				    #"Değiştirilen Tür" = Table.TransformColumnTypes(#"Tanıtılan Üst Bilgiler",{{"MakineID", type text}, {"Hat", type text}, {"MakineAdi", type text}, {"SaatlikKapasite", Int64.Type}})
+				in
+				    #"Değiştirilen Tür"
+
+	annotation PBI_NavigationStepName = Gezinme
+
+	annotation PBI_ResultType = Table
+

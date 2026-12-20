@@ -1,0 +1,43 @@
+expression Parametre1 = #"Örnek Dosya" meta [IsParameterQuery=true, BinaryIdentifier=#"Örnek Dosya", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 0ac30f23-65f0-4695-866f-8929719268c9
+	queryGroup: 'Yeni_Gunler öğesinden Dosya Dönüştür\Yardımcı Sorgular'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Örnek Dosya Dönüştür' =
+		let
+		    Kaynak = Csv.Document(Parametre1,[Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Tanıtılan Üst Bilgiler" = Table.PromoteHeaders(Kaynak, [PromoteAllScalars=true])
+		in
+		    #"Tanıtılan Üst Bilgiler"
+	lineageTag: b781c0e1-ee2c-4fa6-8465-58da12649597
+	queryGroup: 'Yeni_Gunler öğesinden Dosya Dönüştür'
+
+	annotation PBI_ResultType = Table
+
+expression 'Örnek Dosya' =
+		let
+		    Kaynak = Folder.Files("C:\Users\Lenovo\OneDrive - ogr.mehmetakif.edu.tr\Masaüstü\veri analizi\PowerBI_Ders4_Veri_Paketi\Yeni_Gunler"),
+		    Gezinme1 = Kaynak{0}[Content]
+		in
+		    Gezinme1
+	lineageTag: 932b24b6-9725-4040-975c-d6d4dac51943
+	queryGroup: 'Yeni_Gunler öğesinden Dosya Dönüştür\Yardımcı Sorgular'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Dosya Dönüştür' =
+		let
+		    Kaynak = (Parametre1 as binary) => let
+		    Kaynak = Csv.Document(Parametre1,[Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Tanıtılan Üst Bilgiler" = Table.PromoteHeaders(Kaynak, [PromoteAllScalars=true])
+		in
+		    #"Tanıtılan Üst Bilgiler"
+		in
+		    Kaynak
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Örnek Dosya Dönüştür""}" ]
+	lineageTag: 204b2444-1707-4bcd-b8e1-15be1ec41b62
+	queryGroup: 'Yeni_Gunler öğesinden Dosya Dönüştür\Yardımcı Sorgular'
+
+	annotation PBI_ResultType = Function
+

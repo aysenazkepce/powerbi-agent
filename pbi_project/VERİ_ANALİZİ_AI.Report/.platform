@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "VERİ_ANALİZİ_AI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "870d14b3-5c65-4ece-b8de-2404144cb302"
+  }
+}

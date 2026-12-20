@@ -1,0 +1,26 @@
+relationship 2f1c317c-d500-4902-b3fb-f069e05c6844
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Uretim.Tarih
+	toColumn: LocalDateTable_8bb48199-56b2-41b3-97ce-4b54ae28a988.Date
+
+relationship AutoDetected_3ad1ec19-4df6-42f1-bdd5-43369dfa0d48
+	fromColumn: Uretim.MakineID
+	toColumn: Makine.MakineID
+
+relationship AutoDetected_2f76c18e-97f0-4a7d-ae8f-abe674701fc8
+	fromColumn: Uretim.UrunID
+	toColumn: Urun.UrunID
+
+relationship 2c41d508-7800-4356-9730-8fdae0e02a85
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Yeni_Gunler.Tarih
+	toColumn: LocalDateTable_a54181c2-81cd-4028-97ae-34b57e0c635b.Date
+
+relationship AutoDetected_66bb1d9b-2c39-48b9-83af-6f032888890c
+	fromColumn: Yeni_Gunler.MakineID
+	toColumn: Makine.MakineID
+
+relationship AutoDetected_2d208995-3d02-475f-ac98-08f966dc62f1
+	fromColumn: Yeni_Gunler.UrunID
+	toColumn: Urun.UrunID
+

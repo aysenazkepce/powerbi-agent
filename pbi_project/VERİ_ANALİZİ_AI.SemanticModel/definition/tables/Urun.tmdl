@@ -1,0 +1,43 @@
+table Urun
+	lineageTag: 043c074a-a57e-4f68-82a0-9711ac75ed52
+
+	column UrunID
+		dataType: string
+		lineageTag: ad91237d-e924-44d6-9a50-8dd9b4037d0b
+		summarizeBy: none
+		sourceColumn: UrunID
+
+		annotation SummarizationSetBy = Automatic
+
+	column UrunAdi
+		dataType: string
+		lineageTag: 651c1114-0983-4b21-946b-667ef33a10f1
+		summarizeBy: none
+		sourceColumn: UrunAdi
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kategori
+		dataType: string
+		lineageTag: 09e267db-b107-4824-8750-0c67087f4458
+		summarizeBy: none
+		sourceColumn: Kategori
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Urun = m
+		mode: import
+		source =
+				let
+				    Kaynak = Excel.Workbook(File.Contents("C:\Users\Lenovo\OneDrive - ogr.mehmetakif.edu.tr\Masaüstü\Fabrika_Analiz.xlsx"), null, true),
+				    Urun_Sheet = Kaynak{[Item="Urun",Kind="Sheet"]}[Data],
+				    #"Değiştirilen Tür" = Table.TransformColumnTypes(Urun_Sheet,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}}),
+				    #"Tanıtılan Üst Bilgiler" = Table.PromoteHeaders(#"Değiştirilen Tür", [PromoteAllScalars=true]),
+				    #"Değiştirilen Tür1" = Table.TransformColumnTypes(#"Tanıtılan Üst Bilgiler",{{"UrunID", type text}, {"UrunAdi", type text}, {"Kategori", type text}})
+				in
+				    #"Değiştirilen Tür1"
+
+	annotation PBI_NavigationStepName = Gezinme
+
+	annotation PBI_ResultType = Table
+

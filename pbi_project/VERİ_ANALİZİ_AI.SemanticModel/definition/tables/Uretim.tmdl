@@ -1,0 +1,206 @@
+table Uretim
+	lineageTag: eb6d08bc-1401-47f4-9780-14ffb06fac07
+
+	measure 'Toplam Uretim' = SUM(Uretim[UretimAdet])
+		formatString: #,#
+		lineageTag: 59f7e92e-8746-4a5c-a68a-bcbbf2182c44
+
+	measure Hatali = ```
+			SUM(Uretim[HataliAdet]) 
+			```
+		formatString: 0
+		lineageTag: 138de153-20c1-46c6-b5a5-b3a83ff43d00
+
+	measure 'Hata Oranı' = DIVIDE(SUM(Uretim[HataliAdet]), [Toplam Uretim])
+		formatString: %0.00;-%0.00;%0.00
+		lineageTag: f789265b-2c81-4863-9da2-d184b2928cd6
+
+	measure 'Durus Saat' = SUM(Uretim[DurusDakika])/60
+		formatString: 0.000
+		lineageTag: 95152304-f281-4e16-8fa8-7861a0103798
+
+	measure 'Hedef Oranı' = DIVIDE([Toplam Uretim], SUM(Uretim[HedefAdet]))
+		formatString: 0.00%
+		lineageTag: 63f31c3d-0990-42ae-829d-7eb120bc1b3a
+
+	measure 'Birim Maliyet' = DIVIDE(SUM(Uretim[MaliyetTL]), [Toplam Uretim]-[Hatali])
+		formatString: 0.00
+		lineageTag: 5ab39866-b9ce-42ba-b4f0-e8863155069a
+
+	measure 'Birim Enerji' = DIVIDE(SUM(Uretim[EnerjiKWh]), [Toplam Uretim] - SUM(Uretim[HataliAdet]))
+		formatString: 0.0000
+		lineageTag: 71fe4f05-f193-44b1-9e08-0e7d7740ebc3
+
+	measure 'Kullanilabilirlik Orani' = DIVIDE(SUM(Uretim[PlanDakika]) - SUM(Uretim[DurusDakika]), SUM(Uretim[PlanDakika]))
+		formatString: 0.00%
+		lineageTag: 1a31c376-4c8b-45f8-be9c-9435c2209e3b
+
+	measure 'Kalite Orani' = DIVIDE([Toplam Uretim] - [Hatali], [Toplam Uretim])
+		formatString: 0.00%
+		lineageTag: 3959342f-f3e7-41bc-a57d-28b55eaa5282
+
+	measure 'OEE %' = [Kullanilabilirlik Orani] * [Kalite Orani] * DIVIDE([Toplam Uretim], SUM(Uretim[HedefAdet]), 0)
+		formatString: 0.00%
+		lineageTag: f8e279b5-1a0a-4d85-90cb-3da7daf2897c
+
+	measure 'OEE Orani' = [Kullanilabilirlik Orani] * [Hedef Oranı] * [Kalite Orani]
+		formatString: 0.00%
+		lineageTag: 819e5ae1-0331-4c7e-b2fd-013ea650ab1a
+
+	measure 'Kayit Sayisi' = COUNTROWS(Uretim)
+		formatString: #,#
+		lineageTag: ffb8c627-338b-400c-8589-c2c189e176ae
+
+	measure 'Son Tarih' = MAX(Uretim[Tarih])
+		formatString: Short Date
+		lineageTag: f31fa751-ee67-452b-8ce7-75c0e4722509
+
+	measure 'Tekrar Farki' = COUNTROWS(Uretim) - DISTINCTCOUNT(Uretim[KayitID])
+		formatString: #,#
+		lineageTag: 6d62ae1a-34a8-4c04-ad91-c3f5b950a485
+
+	measure 'Durus Orani' = DIVIDE(SUM(Uretim[DurusDakika]), SUM(Uretim[PlanDakika]))
+		formatString: 0.00%
+		lineageTag: 53daba04-3ed0-4d1e-8672-f8493d2b0d33
+
+	measure 'Son Gun Hata' = VAR d = MAX(Uretim[Tarih]) RETURN CALCULATE([Hata Oranı], Uretim[Tarih] = d)
+		formatString: 0.00%
+		lineageTag: b2b019f1-8696-4d5f-9096-9d0e98b87da4
+
+	measure 'Onceki 7 Gun Hata' = VAR d = MAX(Uretim[Tarih]) RETURN CALCULATE([Hata Oranı], FILTER(ALL(Uretim[Tarih]), Uretim[Tarih] >= d - 7 && Uretim[Tarih] < d))
+		formatString: 0.00%
+		lineageTag: 27c38b46-9b09-4bb5-b27f-979d5feb10e6
+
+	measure '7 Gun Hata' = VAR d = MAX(Uretim[Tarih]) RETURN CALCULATE([Hata Oranı], FILTER(ALL(Uretim[Tarih]), Uretim[Tarih] >= d - 6 && Uretim[Tarih] <= d))
+		formatString: 0.00%
+		lineageTag: e9f6a9c6-d4a5-42f4-a18d-628337cfaf9a
+
+	column KayitID
+		dataType: string
+		lineageTag: 687690d2-a64f-46b7-8125-1b03787a5357
+		summarizeBy: none
+		sourceColumn: KayitID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tarih
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e4eebf25-56d9-4dfd-ae66-d9105e957556
+		summarizeBy: none
+		sourceColumn: Tarih
+
+		variation Variation
+			isDefault
+			relationship: 2f1c317c-d500-4902-b3fb-f069e05c6844
+			defaultHierarchy: LocalDateTable_8bb48199-56b2-41b3-97ce-4b54ae28a988.'Tarih Hiyerarşisi'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MakineID
+		dataType: string
+		lineageTag: 52861810-abd6-4cef-89bc-6875f6a26492
+		summarizeBy: none
+		sourceColumn: MakineID
+
+		annotation SummarizationSetBy = Automatic
+
+	column UrunID
+		dataType: string
+		lineageTag: 52fbaa35-623e-4ebd-9c01-4718090d08d0
+		summarizeBy: none
+		sourceColumn: UrunID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vardiya
+		dataType: int64
+		formatString: 0
+		lineageTag: 818ae222-d1c8-45c2-8b0d-3e7fb4650b11
+		summarizeBy: sum
+		sourceColumn: Vardiya
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlanDakika
+		dataType: int64
+		formatString: 0
+		lineageTag: ab0b1cc5-bdc5-4a28-a563-b57505aa91a2
+		summarizeBy: sum
+		sourceColumn: PlanDakika
+
+		annotation SummarizationSetBy = Automatic
+
+	column DurusDakika
+		dataType: int64
+		formatString: 0
+		lineageTag: 939a8a66-bd4b-4c82-9501-0b018f933de1
+		summarizeBy: sum
+		sourceColumn: DurusDakika
+
+		annotation SummarizationSetBy = Automatic
+
+	column HedefAdet
+		dataType: int64
+		formatString: 0
+		lineageTag: 153659be-bd81-418f-a22c-e9a3b9b11e61
+		summarizeBy: sum
+		sourceColumn: HedefAdet
+
+		annotation SummarizationSetBy = Automatic
+
+	column UretimAdet
+		dataType: int64
+		formatString: 0
+		lineageTag: b10c9300-2830-4fa6-930a-770056bd9aeb
+		summarizeBy: sum
+		sourceColumn: UretimAdet
+
+		annotation SummarizationSetBy = Automatic
+
+	column HataliAdet
+		dataType: int64
+		formatString: 0
+		lineageTag: af4fb587-a962-4ce1-9242-33d26b3fe451
+		summarizeBy: sum
+		sourceColumn: HataliAdet
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnerjiKWh
+		dataType: double
+		lineageTag: 89ba43ab-3e0b-4286-8110-75305e3eaad4
+		summarizeBy: sum
+		sourceColumn: EnerjiKWh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MaliyetTL
+		dataType: double
+		lineageTag: 05cb4a7c-cb88-4c79-a6f2-143f0af3fe3b
+		summarizeBy: sum
+		sourceColumn: MaliyetTL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Uretim = m
+		mode: import
+		source =
+				let
+				    Kaynak = Excel.Workbook(File.Contents("C:\Users\Lenovo\OneDrive - ogr.mehmetakif.edu.tr\Masaüstü\Fabrika_Analiz.xlsx"), null, true),
+				    Uretim_Sheet = Kaynak{[Item="Uretim",Kind="Sheet"]}[Data],
+				    #"Tanıtılan Üst Bilgiler" = Table.PromoteHeaders(Uretim_Sheet, [PromoteAllScalars=true]),
+				    #"Değiştirilen Tür" = Table.TransformColumnTypes(#"Tanıtılan Üst Bilgiler",{{"KayitID", type text}, {"Tarih", type date}, {"MakineID", type text}, {"UrunID", type text}, {"Vardiya", Int64.Type}, {"PlanDakika", Int64.Type}, {"DurusDakika", Int64.Type}, {"HedefAdet", Int64.Type}, {"UretimAdet", Int64.Type}, {"HataliAdet", Int64.Type}, {"EnerjiKWh", type number}, {"MaliyetTL", type number}})
+				in
+				    #"Değiştirilen Tür"
+
+	annotation PBI_NavigationStepName = Gezinme
+
+	annotation PBI_ResultType = Table
+

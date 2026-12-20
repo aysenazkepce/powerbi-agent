@@ -1,0 +1,33 @@
+model Model
+	culture: tr-TR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: tr-TR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup 'Yeni_Gunler öğesinden Dosya Dönüştür'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Yeni_Gunler öğesinden Dosya Dönüştür\Yardımcı Sorgular'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Makine","Uretim","Urun","Yeni_Gunler","Örnek Dosya","Parametre1","Örnek Dosya Dönüştür","Dosya Dönüştür"]
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+ref table Makine
+ref table Uretim
+ref table DateTableTemplate_bc708dfc-14d0-48de-8cc7-464638532247
+ref table LocalDateTable_8bb48199-56b2-41b3-97ce-4b54ae28a988
+ref table Urun
+ref table Yeni_Gunler
+ref table LocalDateTable_a54181c2-81cd-4028-97ae-34b57e0c635b
+
+ref cultureInfo tr-TR
+
